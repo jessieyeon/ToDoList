@@ -6,7 +6,7 @@
   }
   
   body {
-    @apply text-gray-900 bg-gray-50;
+    @apply text-gray-900;
   }
   
 }
@@ -92,13 +92,6 @@ h1 {
   line-height: 1.1;
 }
 
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
 
 @media (prefers-color-scheme: light) {
   :root {

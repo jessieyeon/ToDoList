@@ -58,13 +58,13 @@ export default function TodoApp() {
   }
 
   return (
-    <div className="h-auto  bg-gray-50">
+    <div className="h-auto  bg-slate-100 rounded-xl">
       {/* 헤더 */}
-      <header className="bg-white border-b border-gray-200 px-4 py-4">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+      <header className="bg-slate-400 border-b border-gray-200 px-4 py-4 rounded-t-xl">
+        <div className="max-w-2xl mx-auto flex items-end justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Firebase Todo</h1>
-            <p className="text-sm text-gray-600">{user?.email}</p>
+            <h1 className="text-2xl font-bold text-white">Firebase Todo</h1>
+            <p className="text-md text-white">{user?.email}</p>
           </div>
           <button
             onClick={logout}
@@ -84,7 +84,7 @@ export default function TodoApp() {
               value={newTodo}
               onChange={(e) => setNewTodo(e.target.value)}
               placeholder="새로운 할일을 입력하세요..."
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+              className="flex-1 px-4 py-3 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
             />
             <button
               type="submit"

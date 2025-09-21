@@ -1,19 +1,26 @@
 // src/hooks/useAuth.ts
 import { useState, useEffect } from 'react'
 import { 
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
+  createUserWithEmailAndPassword, // 이메일 & 비밀번호로 회원가입
+  signInWithEmailAndPassword,     // 이메일 & 비밀번호로 로그인
+  signOut,                        // 로그아웃
+  onAuthStateChanged,             // 로그인 상태 변경 감지 (실시간)
   type User,
+  GoogleAuthProvider,
+  signInWithPopup,
 } from 'firebase/auth'
 import { auth } from '../lib/firebase'
 
 export const useAuth = () => {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+    const [user, setUser] = useState<User | null>(null)   // 현재 로그인된 유저 정보
+    const [loading, setLoading] = useState(true)          // 초기 로딩 상태
+    const [error, setError] = useState<string | null>(null) // 에러 메시지
 
+    /**
+     * 	•	컴포넌트가 마운트될 때 Firebase의 로그인 상태 변화를 구독
+	 * •	로그인/로그아웃이 발생하면 user 상태 자동 업데이트
+	 * •	컴포넌트가 언마운트되면 unsubscribe()로 메모리 누수 방지
+     */
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user)
@@ -23,6 +30,7 @@ export const useAuth = () => {
     return () => unsubscribe()
   }, [])
 
+  // 이메일 회원가입
   const signUp = async (email: string, password: string) => {
     try {
       setError(null)
@@ -35,7 +43,20 @@ export const useAuth = () => {
       throw error
     }
   }
+  // 구글 로그인 및 회원가입
+  const signUpGoogle = async () => {
+  try {
+    setError(null)
+    const provider = new GoogleAuthProvider()
+    const result = await signInWithPopup(auth, provider) // 팝업으로 로그인 가능하게 해줌.
+    return result.user
+  } catch (error: any) {
+    setError('구글 로그인에 실패했습니다.')
+    throw error
+  }
+}
 
+  // 로그인
   const signIn = async (email: string, password: string) => {
     try {
       setError(null)
@@ -64,7 +85,8 @@ export const useAuth = () => {
     error,
     signUp,
     signIn,
-    logout
+    logout,
+    signUpGoogle
   }
 }
 
